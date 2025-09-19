@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Vintedois Interativa Design System - Modern AI/Tech Company Landing Page
+Colors: Black, Green, White - All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Core Brand Colors - New Dark Blue & Gold Theme */
+    --background: 202 100% 7%;  /* #001024 */
+    --foreground: 0 0% 100%;    /* #ffffff */
+    --dark-bg: 202 100% 5%;
+    
+    /* Gold Palette - Primary Brand Color */
+    --primary: 45 82% 45%;      /* #cf9c17 */
+    --primary-light: 45 82% 55%;
+    --primary-dark: 45 82% 35%;
+    --primary-foreground: 202 100% 7%;
+    
+    /* Dark Blue & White Palette */
+    --secondary: 0 0% 100%;     /* #ffffff */
+    --secondary-light: 0 0% 95%;
+    --secondary-foreground: 202 100% 7%;
+    
+    /* Accent Colors */
+    --accent: 202 100% 12%;
+    --accent-foreground: 0 0% 100%;
+    --muted: 202 100% 10%;
+    --muted-foreground: 0 0% 70%;
+    
+    /* UI Elements */
+    --card: 202 100% 10%;
+    --card-foreground: 0 0% 100%;
+    --popover: 202 100% 10%;
+    --popover-foreground: 0 0% 100%;
+    --border: 202 50% 20%;
+    --input: 202 100% 12%;
+    --ring: 45 82% 45%;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(45 82% 45%) 0%, hsl(202 100% 7%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(202 100% 10%) 0%, hsl(202 100% 12%) 100%);
+    --gradient-cta: linear-gradient(135deg, hsl(45 82% 55%) 0%, hsl(45 82% 45%) 100%);
+    
+    /* Shadows for Floating Elements */
+    --shadow-float: 0 10px 40px -10px hsl(45 82% 45% / 0.3);
+    --shadow-card: 0 4px 20px -2px hsl(0 0% 0% / 0.3);
+    --shadow-hover: 0 20px 60px -10px hsl(45 82% 45% / 0.4);
+    
+    /* Animation Variables */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    
+    --radius: 1rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark theme with inverted colors */
+    --background: 0 0% 5%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 98%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 98%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+    
+    /* Dark gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(0 0% 8%) 0%, hsl(142 76% 26%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 8%) 0%, hsl(0 0% 10%) 100%);
+    --shadow-card: 0 4px 20px -2px hsl(0 0% 0% / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Floating Button Styles */
+  .btn-float {
+    @apply transform transition-all duration-300 hover:scale-110 hover:-translate-y-1;
+    box-shadow: var(--shadow-float);
+  }
+  
+  .btn-float:hover {
+    box-shadow: var(--shadow-hover);
+  }
+  
+  /* Hero gradient background */
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  /* Card gradient */
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+  
+  /* CTA gradient */
+  .gradient-cta {
+    background: var(--gradient-cta);
+  }
+  
+  /* Smooth animations */
+  .animate-smooth {
+    transition: var(--transition-smooth);
+  }
+  
+  .animate-bounce-subtle {
+    transition: var(--transition-bounce);
+  }
+  
+  /* Glass effect */
+  .glass-effect {
+    backdrop-filter: blur(10px);
+    background: hsl(0 0% 100% / 0.8);
+    border: 1px solid hsl(0 0% 100% / 0.2);
+  }
+}
